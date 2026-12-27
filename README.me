@@ -1,5 +1,18 @@
 NYS Law Lookup via python commandline
 
+Local API key setup
+-------------------
+1. Obtain your own key at https://legislation.nysenate.gov/ (if a key was previously committed, contact openlegislation@nysenate.gov to revoke it before using a replacement).
+2. Copy api_key.txt.example to api_key.txt and replace the placeholder with your newly issued key, using a local text editor. Do not commit api_key.txt or paste the key into issues, pull requests, or shared logs.
+3. Run the CLI or GUI from the project directory:
+   python nys_law_cli.py list-laws
+   python nys_law_gui.py
+
+Both apps still read api_key.txt by default. Alternatively, set the NYS_LAW_API_KEY environment variable and leave the local key file absent or empty. The GUI also supports browsing to a different local file; the CLI supports --key-file. Keep any alternative key file outside this repository.
+
+Git ignores api_key.txt. Verify that with: git check-ignore api_key.txt
+Removing a tracked file does not erase previous Git history.
+
 Prompts:
 
 #####GUI#####
